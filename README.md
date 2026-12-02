@@ -1,66 +1,68 @@
 # Domain-Specific RAG Assistant
 
-A local, evidence-first PDF question-answering prototype using Python, Streamlit, Sentence Transformers and FAISS.
+An evidence-first PDF question-answering prototype built with Python, Streamlit, Sentence Transformers and FAISS.
 
 ## Features
-- Extract selectable text from uploaded PDFs with page numbers.
+- Extract selectable text from PDFs and retain page numbers.
 - Split text into overlapping chunks.
-- Create normalized semantic embeddings using `sentence-transformers/all-MiniLM-L6-v2`.
-- Retrieve top-k passages using FAISS `IndexFlatIP` (cosine similarity after normalization).
+- Generate normalized sentence embeddings with `sentence-transformers/all-MiniLM-L6-v2`.
+- Retrieve top-k passages through FAISS `IndexFlatIP` (cosine similarity on normalized vectors).
 - Show retrieved evidence and page references.
 - Default extractive evidence response; optional local Ollama generation.
 
-## Architecture
-PDF → PyMuPDF extraction → overlapping chunks → embeddings → FAISS retrieval → answer + evidence passages.
+## Run on macOS
+1. Install Python 3.10, 3.11, or 3.12.
+2. Download this repository as a ZIP and extract it, or clone it.
+3. Double-click `run_mac.command`. If macOS blocks it, right-click the file and choose **Open**.
+4. The launcher creates a virtual environment, installs dependencies and starts Streamlit.
 
-## Setup
-Requires Python 3.10–3.12. Model downloads on first index build.
+Alternatively, use Terminal:
 
 ```bash
 git clone https://github.com/Shibxn/domain-specific-rag-assistant.git
 cd domain-specific-rag-assistant
-python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\\Scripts\\Activate.ps1
+python3 -m venv .venv
+source .venv/bin/activate
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 streamlit run app.py
 ```
-Open the local URL shown by Streamlit (usually http://localhost:8501).
 
-## Use
-1. Upload a text-based PDF.
-2. Set chunk size, overlap and top-k evidence passages.
-3. Click **Build document index**.
-4. Ask a question answerable from the PDF.
-5. Inspect retrieved evidence and page numbers.
+## Demo
+A sample PDF is included at [`examples/sample_knowledge_base.pdf`](examples/sample_knowledge_base.pdf). Upload it, click **Build document index**, then ask: `What is Retrieval-Augmented Generation?`
 
-Scanned PDFs are not supported because OCR is not included.
-
-## Optional local generation
-Install [Ollama](https://ollama.com/), run `ollama pull llama3.2:3b`, then enable the local Ollama option. Extractive mode is the default and requires no API key. Generated answers can still be wrong; inspect the evidence.
+## Architecture
+PDF → PyMuPDF extraction → overlapping chunks → Sentence Transformer embeddings → FAISS retrieval → evidence response → source passages and page numbers.
 
 ## Tests
+Install development dependencies and run:
+
 ```bash
-python -m pip install pytest
+pip install -r requirements-dev.txt
 python -m pytest -q
 ```
-Unit tests cover chunking and extractive answer behaviour, not full end-to-end model inference.
+
+A GitHub Actions workflow runs the unit tests on pushes and pull requests. Current tests cover chunking and extractive-answer helper behaviour; they do not test the complete model-backed UI flow.
+
+## Optional local LLM
+Install [Ollama](https://ollama.com/), pull a model such as `ollama pull llama3.2:3b`, and enable local generation in the sidebar. Extractive mode is the default and needs no LLM key. Local LLM answers can still be wrong; verify them against retrieved passages.
 
 ## Limitations
-- Index is in-memory and not persisted.
-- No OCR, reranker, or formal retrieval benchmark.
-- Similarity scores do not prove factual correctness.
-- Local prototype, not production service.
+- Text-based PDFs only; OCR is not included.
+- FAISS index is in memory and not persisted.
+- No reranker or formal retrieval benchmark is included.
+- Similarity scores do not guarantee factual correctness.
+- This is a local prototype, not a production service.
 
 ## Screenshots
-Capture genuine screenshots after running locally and save them in `screenshots/`. No mock screenshots or invented benchmark results are included.
+The `screenshots/` folder contains instructions only. Add screenshots captured from a real run; do not add mockups or claim benchmark results that have not been measured.
 
 ## References
-- https://www.sbert.net/
-- https://github.com/facebookresearch/faiss
-- https://docs.streamlit.io/
-- https://pymupdf.readthedocs.io/
-- https://ollama.com/
+- [Sentence Transformers](https://www.sbert.net/)
+- [FAISS](https://github.com/facebookresearch/faiss)
+- [Streamlit](https://docs.streamlit.io/)
+- [PyMuPDF](https://pymupdf.readthedocs.io/)
+- [Ollama](https://ollama.com/)
 
 ## Author
 Shiban Pinchani · https://github.com/Shibxn
