@@ -1,0 +1,17 @@
+SAMPLE KNOWLEDGE BASE
+
+This plain-text sample can be converted to PDF for a small demonstration.
+The application currently accepts PDF uploads.
+
+Retrieval-Augmented Generation (RAG) combines information retrieval with language generation.
+A typical RAG pipeline extracts source documents, splits them into chunks, creates vector embeddings,
+stores vectors in a searchable index, retrieves passages relevant to a question, and supplies those
+passages as context to a language model.
+
+Embeddings are numerical representations of text. Semantic retrieval compares query and document
+vectors to identify passages with related meaning. FAISS supports efficient similarity search over
+dense vectors.
+
+RAG can help ground answers in source material, but it does not guarantee correctness. Users should
+inspect source passages. Retrieval quality depends on extraction, chunking, embedding quality,
+indexing, and query formulation.
