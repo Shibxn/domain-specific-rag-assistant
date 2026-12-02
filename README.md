@@ -34,6 +34,18 @@ A sample PDF is included at [`examples/sample_knowledge_base.pdf`](examples/samp
 ## Architecture
 PDF → PyMuPDF extraction → overlapping chunks → Sentence Transformer embeddings → FAISS retrieval → evidence response → source passages and page numbers.
 
+## Application screenshots
+
+These screenshots were captured from a local run of the application on macOS using the included synthetic sample PDF. The demo shown uses the default extractive evidence mode (the optional Ollama generation mode is separate).
+
+### PDF question and answer
+
+![RAG assistant answering a question about the uploaded PDF](screenshots/01-rag-app-question.webp)
+
+### Retrieved evidence expanded
+
+![Expanded retrieved evidence with page number and similarity score](screenshots/02-expanded-retrieved-evidence.webp)
+
 ## Tests
 Install development dependencies and run:
 
