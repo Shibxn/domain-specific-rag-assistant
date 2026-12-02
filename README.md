@@ -31,6 +31,17 @@ streamlit run app.py
 ## Demo
 A sample PDF is included at [`examples/sample_knowledge_base.pdf`](examples/sample_knowledge_base.pdf). Upload it, click **Build document index**, then ask: `What is Retrieval-Augmented Generation?`
 
+## Local demonstration checks
+
+The application was run locally against the included one-page synthetic sample PDF. The following questions were entered in the running Streamlit app:
+
+| Question | Observed retrieved page | Similarity score shown by the app |
+|---|---:|---:|
+| What is Retrieval-Augmented Generation? | 1 | 0.448 |
+| How does FAISS help with semantic search? | 1 | 0.480 |
+
+These values are vector-similarity scores, not answer-accuracy percentages or benchmark results. In the screenshots above, the app's default extractive mode displays the highest-ranked retrieved passage. The optional Ollama generation mode is available separately and has not been included in this demonstration.
+
 ## Architecture
 PDF → PyMuPDF extraction → overlapping chunks → Sentence Transformer embeddings → FAISS retrieval → evidence response → source passages and page numbers.
 
@@ -67,7 +78,7 @@ Install [Ollama](https://ollama.com/), pull a model such as `ollama pull llama3.
 - This is a local prototype, not a production service.
 
 ## Screenshots
-The `screenshots/` folder contains instructions only. Add screenshots captured from a real run; do not add mockups or claim benchmark results that have not been measured.
+The `screenshots/` folder contains genuine captures from the local demonstration. Additional screenshots should only be added after they are captured from a real run; do not add mockups or claim benchmark results that have not been measured.
 
 ## References
 - [Sentence Transformers](https://www.sbert.net/)
