@@ -40,6 +40,10 @@ docker run --rm -p 8000:8000 -e SECRET_KEY=change-this -v sprintboard-data:/app/
 ```
 For persistent Docker data, set `SPRINTBOARD_DATABASE=/app/data/sprintboard.db` and mount the volume at `/app/data`.
 
+## Deploy on Render
+
+The included `render.yaml` defines a starter web service and persistent disk. In Render, create a new Blueprint from this repository and select the `render.yaml` configuration. Review the service and disk settings before deploying. The persistent disk keeps the SQLite database across restarts; the free tier may not support persistent disks, so choose a plan that supports them or switch to a managed database.
+
 ## API
 - `GET /api/summary` — project count, task count and task totals grouped by status.
 - `GET /export/tasks.csv` — download all tasks as CSV.
