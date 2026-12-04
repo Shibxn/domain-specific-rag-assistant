@@ -36,7 +36,7 @@ python -m unittest discover -s tests -v
 ## Run with Docker
 ```bash
 docker build -t sprintboard .
-docker run --rm -p 8000:8000 -e SECRET_KEY=change-this -v sprintboard-data:/app/data sprintboard
+docker run --rm -p 8000:8000 -e SECRET_KEY=change-this -e SPRINTBOARD_DATABASE=/app/data/sprintboard.db -v sprintboard-data:/app/data sprintboard
 ```
 For persistent Docker data, set `SPRINTBOARD_DATABASE=/app/data/sprintboard.db` and mount the volume at `/app/data`.
 
